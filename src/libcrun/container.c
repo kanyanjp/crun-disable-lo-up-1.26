@@ -1311,9 +1311,11 @@ container_init_setup (void *args, pid_t own_pid, char *notify_socket,
   if (UNLIKELY (ret < 0))
     return ret;
 
-  ret = libcrun_configure_network (container, err);
-  if (UNLIKELY (ret < 0))
-    return ret;
+  /*
+    ret = libcrun_configure_network (container, err);
+    if (UNLIKELY (ret < 0))
+      return ret;
+  */
 
   ret = resolve_rootfs_path (container, &rootfs, err);
   if (UNLIKELY (ret < 0))
